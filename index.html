@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BioLine — лабораторія аналізів у Львові</title>
+  <meta name="description" content="Лабораторія BioLine у Львові: загальні аналізи, біохімія, гормони та ПЛР. Результат за 1 день, запис без черг і виїзд медсестри додому щодня.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <img class="header__logo" src="img/logo.png" alt="Логотип BioLine" width="49" height="76">
+    <span class="header__name">BioLine</span>
+    <input class="nav-toggle" type="checkbox" id="nav-toggle">
+    <label class="burger" for="nav-toggle" aria-label="Відкрити меню"><span></span></label>
+    <nav class="header__nav">
+      <ul class="header__menu">
+        <li><a href="#analyses">Аналізи</a></li>
+        <li><a href="#pricing">Пакети</a></li>
+        <li><a href="#how">Як це працює</a></li>
+        <li><a href="#about">Про нас</a></li>
+        <li><a href="#contacts">Контакти</a></li>
+      </ul>
+    </nav>
+    <a class="btn header__btn" href="#contacts">Записатися</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <h1>Лабораторія аналізів у Львові — результати за 1 день</h1>
+          <p class="hero__text">Здайте аналізи без черг і отримайте результат на пошту. Працюємо щодня, запис за 2 хвилини.</p>
+          <a class="btn hero__btn" href="#contacts">Записатися на аналіз</a>
+          <ul class="hero__benefits">
+            <li class="hero__benefit">
+              <img src="img/icon-check.svg" alt="" width="20" height="20">
+              <span>Запис без черг</span>
+            </li>
+            <li class="hero__benefit">
+              <img src="img/icon-check.svg" alt="" width="20" height="20">
+              <span>Результат за 1 день</span>
+            </li>
+            <li class="hero__benefit">
+              <img src="img/icon-check.svg" alt="" width="20" height="20">
+              <span>Виїзд медсестри додому</span>
+            </li>
+          </ul>
+        </div>
+        <img class="hero__photo" src="img/hero-photo.jpg" alt="Фасад лабораторії BioLine у Львові" width="520" height="520">
+      </div>
+    </section>
+
+    <section class="analyses" id="analyses">
+      <div class="container analyses__inner">
+        <div class="analyses__intro">
+          <h2>Які аналізи можна здати</h2>
+          <p>Оберіть напрям або запишіться на комплекс. Точний перелік показників підкаже адміністратор.</p>
+        </div>
+        <div class="analyses__grid">
+          <div class="analyses__row">
+            <article class="analyses-card">
+              <div class="analyses-card__icon">
+                <img src="img/icon-droplet.svg" alt="" width="24" height="24">
+              </div>
+              <h3>Загальні аналізи</h3>
+              <p class="text-small">Кров, сеча, кал</p>
+              <p class="analyses-card__price">від 180 ₴</p>
+            </article>
+            <article class="analyses-card">
+              <div class="analyses-card__icon">
+                <img src="img/icon-flask.svg" alt="" width="24" height="24">
+              </div>
+              <h3>Біохімія</h3>
+              <p class="text-small">Печінка, нирки, цукор</p>
+              <p class="analyses-card__price">від 120 ₴</p>
+            </article>
+            <article class="analyses-card">
+              <div class="analyses-card__icon">
+                <img src="img/icon-activity.svg" alt="" width="24" height="24">
+              </div>
+              <h3>Гормони</h3>
+              <p class="text-small">Щитоподібна залоза, жіночі та чоловічі гормони</p>
+              <p class="analyses-card__price">від 260 ₴</p>
+            </article>
+          </div>
+          <div class="analyses__row">
+            <article class="analyses-card">
+              <div class="analyses-card__icon">
+                <img src="img/icon-leaf.svg" alt="" width="24" height="24">
+              </div>
+              <h3>Алергологія</h3>
+              <p class="text-small">Харчові та побутові алергени</p>
+              <p class="analyses-card__price">від 350 ₴</p>
+            </article>
+            <article class="analyses-card">
+              <div class="analyses-card__icon">
+                <img src="img/icon-shield.svg" alt="" width="24" height="24">
+              </div>
+              <h3>Інфекції та ПЛР</h3>
+              <p class="text-small">Діагностика за одним забором</p>
+              <p class="analyses-card__price">від 290 ₴</p>
+            </article>
+            <article class="analyses-card">
+              <div class="analyses-card__icon">
+                <img src="img/icon-sun.svg" alt="" width="24" height="24">
+              </div>
+              <h3>Вітаміни та мікроелементи</h3>
+              <p class="text-small">D, B12, залізо</p>
+              <p class="analyses-card__price">від 240 ₴</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pricing" id="pricing">
+      <div class="container pricing__inner">
+        <div class="pricing__intro">
+          <h2>Готові комплекси</h2>
+          <p>Вигідніше, ніж здавати аналізи окремо. Ціни вказані за весь комплекс.</p>
+        </div>
+        <div class="pricing__row">
+          <article class="pricing-card">
+            <h3>Базовий чекап</h3>
+            <p class="pricing-card__price">690 ₴</p>
+            <hr class="pricing-card__divider">
+            <ul class="pricing-card__list">
+              <li class="pricing-card__item">
+                <img src="img/icon-check.svg" alt="" width="20" height="20">
+                <span>Загальний аналіз крові</span>
+              </li>
+              <li class="pricing-card__item">
+                <img src="img/icon-check.svg" alt="" width="20" height="20">
+                <span>Глюкоза</span>
+              </li>
+              <li class="pricing-card__item">
+                <img src="img/icon-check.svg" alt="" width="20" height="20">
+                <span>Холестерин</span>
+              </li>
+              <li class="pricing-card__item">
+                <img src="img/icon-check.svg" alt="" width="20" height="20">
+                <span>АЛТ, АСТ</span>
+              </li>
+            </ul>
+            <a class="btn pricing-card__btn" href="#contacts">Записатися</a>
+          </article>
+          <article class="pricing-card pricing-card--featured">
+            <p class="pricing-card__badge">Популярний</p>
+            <h3>Повний чекап</h3>
+            <p class="pricing-card__price">1 490 ₴</p>
+            <hr class="pricing-card__divider">
+            <ul class="pricing-card__list">
+              <li class="pricing-card__item">
+                <img src="img/icon-check-light.svg" alt="" width="20" height="20">
+                <span>24 показники</span>
+              </li>
+              <li class="pricing-card__item">
+                <img src="img/icon-check-light.svg" alt="" width="20" height="20">
+                <span>Гормони щитоподібної залози</span>
+              </li>
+              <li class="pricing-card__item">
+                <img src="img/icon-check-light.svg" alt="" width="20" height="20">
+                <span>Вітамін D</span>
+              </li>
+              <li class="pricing-card__item">
+                <img src="img/icon-check-light.svg" alt="" width="20" height="20">
+                <span>Біохімія крові</span>
+              </li>
+            </ul>
+            <a class="btn btn--light pricing-card__btn" href="#contacts">Записатися</a>
+          </article>
+          <article class="pricing-card">
+            <h3>Жіноче здоров'я</h3>
+            <p class="pricing-card__price">1 190 ₴</p>
+            <hr class="pricing-card__divider">
+            <ul class="pricing-card__list">
+              <li class="pricing-card__item">
+                <img src="img/icon-check.svg" alt="" width="20" height="20">
+                <span>Гормони</span>
+              </li>
+              <li class="pricing-card__item">
+                <img src="img/icon-check.svg" alt="" width="20" height="20">
+                <span>Залізо і ферритин</span>
+              </li>
+              <li class="pricing-card__item">
+                <img src="img/icon-check.svg" alt="" width="20" height="20">
+                <span>ТТГ</span>
+              </li>
+              <li class="pricing-card__item">
+                <img src="img/icon-check.svg" alt="" width="20" height="20">
+                <span>Вітамін D</span>
+              </li>
+            </ul>
+            <a class="btn pricing-card__btn" href="#contacts">Записатися</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="how" id="how">
+      <video class="how__media" src="video/bioline-lab.mp4" poster="img/bioline-video-poster.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+      <div class="container how__inner">
+        <div class="how__intro">
+          <h2>Як здати аналізи в BioLine</h2>
+          <p>Чотири прості кроки від запису до результату.</p>
+        </div>
+        <div class="how__row">
+          <article class="how-card">
+            <span class="how-card__step">1</span>
+            <h3>Запишіться</h3>
+            <p class="text-small">Онлайн на сайті або за телефоном. Це займає 2 хвилини.</p>
+          </article>
+          <article class="how-card">
+            <span class="how-card__step">2</span>
+            <h3>Здайте аналізи</h3>
+            <p class="text-small">Прийдіть у зручний час. Забір крові триває 5 хвилин.</p>
+          </article>
+          <article class="how-card">
+            <span class="how-card__step">3</span>
+            <h3>Отримайте результат</h3>
+            <p class="text-small">Готові показники надійдуть на e-mail протягом 1 дня.</p>
+          </article>
+          <article class="how-card">
+            <span class="how-card__step">4</span>
+            <h3>Проконсультуйтесь</h3>
+            <p class="text-small">За потреби лікар допоможе розібратися в результатах.</p>
+          </article>
+        </div>
+        <a class="btn btn--light how__btn" href="#contacts">Записатися на аналіз</a>
+      </div>
+    </section>
+
+    <section class="reviews">
+      <div class="container reviews__inner">
+        <h2>Що кажуть пацієнти</h2>
+        <div class="reviews__row">
+          <article class="reviews-card">
+            <p>Записалася вранці, а вже за годину вийшла з лабораторії. Результат прийшов наступного дня.</p>
+            <div class="reviews-card__author">
+              <span class="reviews-card__avatar">О</span>
+              <p class="text-small">Олена, 34 роки</p>
+            </div>
+          </article>
+          <article class="reviews-card">
+            <p>Нарешті без черг. Медсестра акуратна, забір абсолютно не болить.</p>
+            <div class="reviews-card__author">
+              <span class="reviews-card__avatar">А</span>
+              <p class="text-small">Андрій, 41 рік</p>
+            </div>
+          </article>
+          <article class="reviews-card">
+            <p>Виклик додому врятував, коли я захворіла. Результати були вчасно.</p>
+            <div class="reviews-card__author">
+              <span class="reviews-card__avatar">М</span>
+              <p class="text-small">Марія, 37 років</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="container about__inner">
+        <div class="about__intro">
+          <h2>Чому обирають BioLine</h2>
+          <p>Працюємо з 2018 року. Нам довірили своє здоров'я понад 40 000 пацієнтів.</p>
+        </div>
+        <div class="about__grid">
+          <div class="about__row">
+            <article class="about-card">
+              <span class="about-card__step">1</span>
+              <div class="about-card__text">
+                <h3>Сучасне обладнання</h3>
+                <p class="text-small">Автоматичні аналізатори без ручних помилок</p>
+              </div>
+            </article>
+            <article class="about-card">
+              <span class="about-card__step">3</span>
+              <div class="about-card__text">
+                <h3>Стерильність</h3>
+                <p class="text-small">Одноразові матеріали для кожного пацієнта</p>
+              </div>
+            </article>
+          </div>
+          <div class="about__row">
+            <article class="about-card">
+              <span class="about-card__step">2</span>
+              <div class="about-card__text">
+                <h3>Зрозумілі результати</h3>
+                <p class="text-small">Коментарі лікаря-лаборанта до показників</p>
+              </div>
+            </article>
+            <article class="about-card">
+              <span class="about-card__step">4</span>
+              <div class="about-card__text">
+                <h3>Виїзд додому</h3>
+                <p class="text-small">Медсестра приїде у зручний для вас час</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="promo">
+      <div class="container promo__inner">
+        <h2 class="promo__title">Запишіться на зручний час</h2>
+        <p class="promo__text">Працюємо щодня: пн–сб 7:30–19:00, нд 8:00–15:00. Результат — вже за 1 день.</p>
+        <a class="btn btn--light promo__btn" href="#contacts">Записатися на аналіз</a>
+      </div>
+    </section>
+
+    <section class="booking" id="booking">
+      <div class="container booking__inner">
+        <div class="booking__intro">
+          <h2>Запис на аналіз</h2>
+          <p>Передзвонимо протягом 15 хвилин у робочий час.</p>
+        </div>
+        <div class="booking__row">
+          <form class="form booking__form" action="https://formspree.io/f/mljbnwoe" method="post">
+            <input type="hidden" name="_subject" value="Заявка з сайту BioLine">
+            <input class="form__trap" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+            <fieldset class="form__group">
+              <legend class="form__legend">Ваші дані</legend>
+              <div class="form__row">
+                <div class="form__item">
+                  <label class="form__label" for="name">Ім'я</label>
+                  <input class="form__field" type="text" id="name" name="name" placeholder="Олена" required>
+                </div>
+                <div class="form__item">
+                  <label class="form__label" for="phone">Телефон</label>
+                  <input class="form__field" type="tel" id="phone" name="phone" placeholder="+380 __ ___ __ __" pattern="\+?[0-9]{10,13}" title="Введіть номер у форматі +380971234567" required>
+                </div>
+              </div>
+              <div class="form__row">
+                <div class="form__item">
+                  <label class="form__label" for="date">Бажана дата</label>
+                  <input class="form__field" type="date" id="date" name="date">
+                </div>
+                <div class="form__item">
+                  <label class="form__label" for="direction">Напрям аналізів</label>
+                  <select class="form__field" id="direction" name="direction">
+                    <option value="">Не знаю, підкажіть</option>
+                    <option value="general">Загальні аналізи</option>
+                    <option value="biochemistry">Біохімія</option>
+                    <option value="hormones">Гормони</option>
+                    <option value="allergy">Алергологія</option>
+                    <option value="infections">Інфекції та ПЛР</option>
+                    <option value="vitamins">Вітаміни та мікроелементи</option>
+                  </select>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="form__group">
+              <legend class="form__legend">Як з вами зв'язатися</legend>
+              <div class="form__choices">
+                <div class="form__choice">
+                  <input type="radio" id="call" name="contact" value="call" checked>
+                  <label class="form__label" for="call">Подзвонити</label>
+                </div>
+                <div class="form__choice">
+                  <input type="radio" id="chat" name="contact" value="chat">
+                  <label class="form__label" for="chat">Написати в месенджер</label>
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="form__choice">
+              <input type="checkbox" id="agree" name="agree" required>
+              <label class="form__label" for="agree">Погоджуюсь на обробку персональних даних</label>
+            </div>
+
+            <button class="btn form__submit" type="submit">Записатися на аналіз</button>
+            <p class="form__note text-small">Ім'я й телефон використовуємо лише для зв'язку з вами щодо запису.</p>
+          </form>
+          <div class="table-wrap booking__table">
+            <table class="price-table">
+              <caption class="visually-hidden">Ціни та терміни за напрямами аналізів</caption>
+              <thead>
+                <tr><th scope="col">Напрям</th><th scope="col">Результат</th><th scope="col">Ціна</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Загальні аналізи</th><td>за 1 день</td><td>від 180 ₴</td></tr>
+                <tr><th scope="row">Біохімія</th><td>за 1 день</td><td>від 120 ₴</td></tr>
+                <tr><th scope="row">Гормони</th><td>1–2 дні</td><td>від 260 ₴</td></tr>
+                <tr><th scope="row">Алергологія</th><td>2–3 дні</td><td>від 350 ₴</td></tr>
+                <tr><th scope="row">Інфекції та ПЛР</th><td>1–2 дні</td><td>від 290 ₴</td></tr>
+                <tr><th scope="row">Вітаміни та мікроелементи</th><td>1–2 дні</td><td>від 240 ₴</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contacts" id="contacts">
+      <div class="container contacts__inner">
+        <div class="contacts__info">
+          <h2>Контакти</h2>
+          <p class="contacts__lead">Приходьте без запису або запишіться заздалегідь, щоб не чекати.</p>
+          <ul class="contacts__list">
+            <li class="contacts__item">
+              <img src="img/icon-map-pin.svg" alt="" width="24" height="24">
+              <span>вул. Городоцька, 100, Львів</span>
+            </li>
+            <li class="contacts__item">
+              <img src="img/icon-clock.svg" alt="" width="24" height="24">
+              <span>Пн–сб 7:30–19:00, нд 8:00–15:00</span>
+            </li>
+            <li class="contacts__item">
+              <img src="img/icon-phone.svg" alt="" width="24" height="24">
+              <a href="tel:+380320000000">+38 032 000 00 00</a>
+            </li>
+            <li class="contacts__item">
+              <img src="img/icon-mail.svg" alt="" width="24" height="24">
+              <a href="mailto:info@bioline.lviv.ua">info@bioline.lviv.ua</a>
+            </li>
+          </ul>
+          <a class="btn btn--light contacts__btn" href="tel:+380320000000">Записатися на аналіз</a>
+        </div>
+        <div class="contacts__photo">
+          <img src="img/contacts-photo.png" alt="Лаборантка BioLine ставить пробірку в аналізатор" width="588" height="399" loading="lazy" decoding="async">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span class="footer__logo">BioLine</span>
+    <p class="text-small">© 2026 BioLine</p>
+    <ul class="footer__social text-small">
+      <li><a href="#">Instagram</a></li>
+      <li><a href="#">Facebook</a></li>
+    </ul>
+  </footer>
+</body>
+</html>

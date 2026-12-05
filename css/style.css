@@ -1,0 +1,1413 @@
+/* Кольори. Hover у Figma немає: темніша і світліша кнопки задані вручну.
+   --line — лише рамка карток «Про нас», bloodstone із прозорістю 15%. */
+:root {
+  --bloodstone: #5D0D18;
+  --cream: #FFF9EB;
+  --sage: #9FB2AC;
+  --bloodstone-hover: #4A0A13;
+  --cream-hover: #F3E6C4;
+  --line: rgba(93, 13, 24, 0.15); 
+  --line-strong: rgba(93, 13, 24, 0.35); /* рамка полів: bloodstone на 35% */
+  --sp-1: 8px; /* крок відступів 8 */
+  --sp-2: 16px; /* крок відступів 16 */
+  --sp-3: 24px; /* крок відступів 24 */
+  --sp-4: 32px; /* крок відступів 32 */
+  --sp-5: 48px; /* крок відступів 48 */
+  --sp-6: 64px; /* крок відступів 64 */
+  --sp-7: 96px; /* крок відступів 96 */
+  --r-sm: 12px; /* мале заокруглення */
+  --r-md: 16px; /* заокруглення карток */
+  --r-pill: 999px; /* повне заокруглення */
+  --shadow: 0 2px 6px rgba(93, 13, 24, 0.06), 0 18px 40px rgba(93, 13, 24, 0.10); /* тінь карток відтінком bloodstone */
+  --glow: 0 0 0 2px rgba(93, 13, 24, 0.35), 0 0 32px rgba(93, 13, 24, 0.40); /* світіння карток відтінком bloodstone */
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0; /* відступ */
+  font-family: "Manrope", sans-serif;
+  font-size: 17px;
+  line-height: 28px;
+  font-weight: 400;
+  color: var(--bloodstone);
+  background-color: var(--cream);
+}
+
+img {
+  max-width: 100%; /* картинка ніколи не буде ширшою за свій контейнер */
+  height: auto;
+  display: block; /* прибирає порожній проміжок під картинкою */
+}
+
+a {
+  color: inherit; 
+  text-decoration: none; 
+}
+
+a:focus-visible {
+  outline: 3px solid var(--bloodstone); /* рамка посилання з клавіатури */
+  outline-offset: 3px; /* рамка не злипається з текстом */
+  border-radius: 4px; /* м’які кути рамки посилання */
+}
+
+.header__menu a:hover,
+.footer__social a:hover,
+.contacts__item a:hover {
+  text-decoration: underline; /* підкреслення текстового посилання */
+  text-underline-offset: 6px; /* підкреслення не злипається з літерами */
+}
+
+.contacts a:focus-visible,
+.promo a:focus-visible,
+.how a:focus-visible {
+  outline-color: var(--cream); /* світла рамка на темному тлі */
+}
+
+/* Довге слово переноситься і не розсовує сторінку ширше за екран */
+h1,
+h2,
+h3,
+p,
+a {
+  overflow-wrap: break-word; /* перенос довгого слова на наступний рядок */
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;  /* без крапок біля пунктів */
+}
+
+html {
+  scroll-behavior: smooth; /* плавність */
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 52px;
+  line-height: 64px;
+  font-weight: 800;
+}
+
+h2 {
+  font-size: 36px;
+  line-height: 44px;
+  font-weight: 700;
+}
+
+h3 {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+}
+
+.text-small {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+}
+
+.container {
+  max-width: 1240px;
+  margin: 0 auto;  /* auto з боків ставить блок по центру */
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center; /*Вирівнює по вертикалі */
+  justify-content: center; /*Вирівнює по горизонталі */
+  height: 56px;
+  padding: var(--sp-2) var(--sp-4); /* поля кнопки з кроку 16 і 32 */
+  border: 0;
+  border-radius: var(--r-sm); /* заокруглення кнопки */
+  background-color: var(--bloodstone);
+  color: var(--cream);
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease, transform .18s ease; /* колір і зсув кнопки плавно */
+}
+
+.btn:hover { /* :hover це стан, коли на елемент наведено мишку */
+  background-color: var(--bloodstone-hover); 
+  transform: translateY(-2px); /* кнопка трохи піднімається */
+}
+
+.btn:active {
+  transform: translateY(0); /* кнопка повертається на місце */
+}
+
+.btn--light {
+  background-color: var(--cream);
+  color: var(--bloodstone);
+}
+
+.btn--light:hover {
+  background-color: var(--cream-hover);
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--bloodstone); /* рамка кнопки з клавіатури */
+  outline-offset: 3px; /* рамка не злипається з кнопкою */
+  border-radius: var(--r-sm); /* кнопка лишає своє заокруглення у фокусі */
+}
+
+.btn--light:focus-visible {
+  outline-color: var(--cream); /* світла рамка світлої кнопки */
+}
+
+.btn:disabled {
+  opacity: .5; /* неактивна кнопка тьмяніша */
+  cursor: not-allowed; /* курсор показує, що натиснути не можна */
+  transform: none; /* неактивна кнопка не піднімається */
+}
+
+/*HEADER 
+  прямі діти space-between ділить вільне місце між ними.
+   .container немає: інакше flex розсунув би одну обгортку, а не логотип, назву, меню і кнопку. */
+.header {
+  display: flex;  
+  align-items: center;
+  justify-content: space-between;
+  position: relative; /* випадаюче меню відраховується від шапки */
+  z-index: 10; /* шапка і меню поверх вмісту сторінки */
+  height: 104px;
+  padding: 0 100px;
+  background-color: var(--sage);
+}
+
+.header__logo {
+  width: 49px;
+  height: 76px;
+  flex-shrink: 0; /* забороняє стискатись, коли бракує місця */
+}
+
+.header__name,
+.footer__logo {
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 800;
+  color: var(--bloodstone);
+}
+
+.header__menu {
+  display: flex;
+  gap: 40px; /* відстань */
+}
+
+.header__menu a {
+  font-size: 17px;
+  line-height: 28px;
+  font-weight: 600;
+  color: var(--cream);
+}
+
+.header__btn {
+  width: 140px;
+  padding: var(--sp-2) var(--sp-3); /* поля кнопки шапки з кроку 16 і 24 */
+  flex-shrink: 0;
+}
+
+/* Чекбокс лишається у документі, щоб меню відкривалось із клавіатури */
+.nav-toggle {
+  position: absolute; /* забираємо з ряду шапки, щоб не зсувати сусідів */
+  width: 1px; /* лишаємо крапку, яку можна сфокусувати */
+  height: 1px; /* те саме по висоті */
+  margin: -1px; /* зсуваємо цю крапку за межі видимого */
+  padding: 0; /* без внутрішнього відступу */
+  border: 0; /* без рамки */
+  overflow: hidden; /* обрізаємо все, що вилізе */
+  clip-path: inset(50%); /* вирізаємо видиму частину до нуля */
+  white-space: nowrap; /* підпис не переноситься і не роздуває блок */
+}
+
+.burger {
+  display: none; /* іконку показуємо лише на вузькому екрані */
+}
+
+.hero {
+  padding: var(--sp-6) 0 var(--sp-7); /* верх 64, низ 96 */
+  background-color: var(--cream);
+}
+
+.hero__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-6); /* проміжок між текстом і фото */
+}
+
+.hero__content {
+  display: flex;
+  flex-direction: column; /* елементи один під одним, вертикально */
+  gap: var(--sp-3); /* проміжок у колонці героя */
+  width: 656px;
+  flex-shrink: 0;
+}
+
+.hero__content h1 {
+  animation: fade-up .3s ease-out both; /* заголовок з’являється першим */
+}
+
+.hero__text {
+  max-width: 520px; /* обмежує довжину рядка для зручного читання */
+  animation: fade-up .3s ease-out .1s both; /* абзац з’являється на 0,1 с пізніше */
+}
+
+.hero__btn {
+  width: 232px;
+  animation: fade-up .3s ease-out .2s backwards; /* кнопка з’являється останньою, фінал не блокує hover */
+}
+
+.hero__benefits {
+  display: flex;
+  gap: var(--sp-3); /* проміжок між перевагами */
+}
+
+.hero__benefit {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1); /* проміжок між іконкою і текстом */
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+}
+
+.hero__benefit img {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.hero__photo {
+  width: 520px;
+  height: 520px;
+  border-radius: var(--r-md); /* заокруглення фото */
+  flex-shrink: 0;
+}
+/*ANALYSES «Які аналізи можна здати»*/
+.analyses {
+  padding: var(--sp-7) 0; /* вертикальні поля секції */
+  background-color: var(--sage);
+  color: var(--cream);
+}
+
+.analyses__inner { 
+  display: flex;
+  flex-direction: column; /*елементи один під одним, вертикально.*/
+  gap: var(--sp-5); /* проміжок між вступом і картками */
+}
+
+.analyses__intro {  
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2); /* проміжок між заголовком і абзацом */
+  max-width: 640px;
+}
+
+.analyses__grid { 
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3); /* проміжок між рядами карток */
+}
+
+.analyses__row {
+  display: flex;
+  align-items: stretch; /* розтягує елементи, щоб вони займали весь доступний простір */
+  gap: var(--sp-3); /* проміжок між картками ряду */
+}
+
+.analyses-card { 
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2); /* проміжок усередині картки */
+  flex: 1; /* усі три картки займають рівні частини ряду */
+  padding: var(--sp-4); /* внутрішні поля картки */
+  border-radius: var(--r-md); /* заокруглення картки */
+  background-color: var(--cream);
+  color: var(--bloodstone);
+  transition: transform .2s ease, box-shadow .2s ease; /* картка плавно піднімається */
+}
+
+.analyses-card:hover {
+  transform: translateY(-4px); /* картка піднімається на 4px */
+  box-shadow: var(--glow), var(--shadow); /* світіння і тінь картки */
+}
+
+.analyses-card__icon { /* кружечок під іконку */
+  display: flex;
+  width: 48px;
+  height: 48px;
+  padding: 12px;
+  border-radius: 24px;
+  background-color: var(--sage);
+}
+
+.analyses-card__icon img {
+  width: 24px;
+  height: 24px;
+}
+
+.analyses-card__price {
+  font-weight: 700;
+}
+/*PRICING «Готові комплекси»*/
+.pricing {
+  padding: var(--sp-7) 0; /* вертикальні поля секції */
+  background-color: var(--cream);
+}
+
+.pricing__inner {  
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5); /* проміжок між вступом і пакетами */
+}
+
+.pricing__intro {  
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2); /* проміжок між заголовком і абзацом */
+  max-width: 640px;
+}
+
+.pricing__row { 
+  display: flex;
+  align-items: stretch; /*розтягує елементи, щоб вони займали весь доступний простір*/
+  gap: var(--sp-3); /* проміжок між пакетами */
+}
+
+.pricing-card { /* виділена картка «Повний чекап» */
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3); /* проміжок усередині пакета */
+  flex: 1;  /* три картки рівної ширини */
+  padding: var(--sp-4); /* внутрішні поля пакета */
+  border: 1px solid var(--bloodstone);
+  border-radius: var(--r-md); /* заокруглення пакета */
+  background-color: var(--cream);
+  transition: background-color .25s ease, transform .2s ease, box-shadow .2s ease; /* колір і зсув пакета плавно */
+}
+
+.pricing-card:hover {
+  background-color: var(--cream-hover); /* світлий пакет теплішає */
+  transform: translateY(-4px); /* пакет піднімається на 4px */
+  box-shadow: var(--glow), var(--shadow); /* світіння і тінь пакета */
+}
+
+.pricing-card--featured {
+  background-color: var(--bloodstone);
+  color: var(--cream);
+}
+
+.pricing-card--featured:hover {
+  background-color: var(--bloodstone-hover); /* бордо лишається бордо, лише темнішає */
+}
+
+/* flex-start: інакше стовпчик розтягне бейдж на всю ширину картки. */
+.pricing-card__badge { /* бейдж «Популярний» */
+  align-self: flex-start; 
+  padding: var(--sp-1) var(--sp-2); /* поля бейджа з кроку 8 і 16 */
+  border-radius: 8px;
+  background-color: var(--cream);
+  color: var(--bloodstone);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+}
+
+.pricing-card__price { 
+  font-size: 40px;
+  line-height: 48px;
+  font-weight: 800;
+}
+
+.pricing-card__divider {  
+  height: 1px;
+  margin: 0;
+  border: 0;
+  background-color: var(--bloodstone);
+}
+
+.pricing-card--featured .pricing-card__divider { 
+  background-color: var(--cream);
+}
+
+.pricing-card__list { 
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1); /* список пунктів щільніший, крок 8 */
+}
+
+.pricing-card__item { 
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1); /* проміжок між галочкою і текстом */
+}
+
+.pricing-card__item img {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+/* auto забирає вільну висоту, тож кнопки трьох карток стоять на одному рівні */
+.pricing-card__btn {
+  width: 100%;
+  margin-top: auto; /*додає максимально можливий відступ зверху*/
+  padding: var(--sp-2); /* поля кнопки пакета */
+}
+/*HOW «Як здати аналізи в BioLine»*/
+.how {
+  position: relative; /* головний, все по ньому */
+  isolation: isolate; /* щоб відео з мінусовим z-index не ховалось за сусідами */
+  overflow: hidden; /* все обрізає */
+  padding: var(--sp-7) 0; /* вертикальні поля секції */
+  background-color: var(--sage);
+  color: var(--cream);
+}
+
+.how__media {
+  position: absolute; /* вільно лягає */
+  inset: 0; 
+  width: 100%; 
+  height: 100%; 
+  object-fit: cover; /* кадр заповнює блок без смуг */
+  z-index: -2; /* під затемненням і під картками */
+}
+
+.how::before {
+  content: ""; /* шар затемнення */
+  position: absolute; /* шар на весь блок */
+  inset: 0; /* від краю до краю */
+  background: rgba(93, 13, 24, 0.55); /* bloodstone на 55%, заголовок лишається читабельним */
+  z-index: -1; /* над відео, але під кнопкою і картками */
+}
+
+.how__inner, 
+.about__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* діти центруються по горизонталі */
+  gap: var(--sp-5); /* проміжок між заголовком і картками */
+}
+
+.how__intro, 
+.about__intro {
+  display: flex;
+  flex-direction: column; /*розташовує елементи один під одним, вертикально*/
+  align-items: center; /* по горизонталі */
+  gap: var(--sp-2); /* проміжок між заголовком і абзацом */
+  max-width: 640px;
+  text-align: center;
+}
+
+/* Батько центрує заголовок. stretch повертає ряд карток на всю ширину контейнера. */
+.how__row { 
+  display: flex;
+  align-items: stretch; /*розтягує всі дочірні елементи контейнера*/
+  align-self: stretch; /*розтягує лише один конкретний елемент*/
+  gap: var(--sp-3); /* проміжок між кроками */
+}
+
+.how-card {  
+  display: flex;
+  flex-direction: column;  /* по горизонталі */
+  gap: var(--sp-2); /* проміжок усередині кроку */
+  flex: 1;
+  padding: var(--sp-4); /* внутрішні поля кроку */
+  border-radius: var(--r-md); /* заокруглення кроку */
+  background-color: var(--cream);
+  color: var(--bloodstone);
+}
+
+.how-card__step,  
+.about-card__step {
+  display: flex;
+  align-items: center; /* цифра по центру по вертикалі */
+  justify-content: center; /* цифра по центру по горизонталі */
+  align-self: flex-start; /* значок притиснутий ліворуч і не розтягується */
+  flex-shrink: 0; /* не стискати */
+  width: 48px;
+  height: 28px;
+  border-radius: 24px;
+  background-color: var(--bloodstone);
+  color: var(--cream);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 800;
+}
+
+.how__btn { 
+  width: 232px;
+}
+
+/*REVIEWS «Що кажуть пацієнти»*/
+.reviews {
+  padding: var(--sp-7) 0; /* вертикальні поля секції */
+  background-color: var(--bloodstone);
+  color: var(--cream);
+}
+
+.reviews__inner { 
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-5); /* проміжок між заголовком і відгуками */
+}
+
+.reviews__row { 
+  display: flex;
+  align-items: stretch; /*розтягує всі дочірні елементи контейнера*/
+  align-self: stretch; /*розтягує лише один конкретний елемент*/
+  gap: var(--sp-3); /* проміжок між відгуками */
+}
+
+.reviews-card { 
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3); /* проміжок усередині відгуку */
+  flex: 1; 
+  padding: var(--sp-4); /* внутрішні поля відгуку */
+  border-radius: var(--r-md); /* заокруглення відгуку */
+  background-color: var(--cream);
+  color: var(--bloodstone);
+}
+
+/* auto притискає автора вниз, коли цитати різної довжини. */
+.reviews-card__author { 
+  display: flex;
+  align-items: center; /* по центру по вертикалі */
+  gap: var(--sp-2); /* проміжок між аватаром і ім’ям */
+  margin-top: auto; /* штовхає рядок до низу картки */
+}
+
+.reviews-card__avatar { 
+  display: flex;
+  align-items: center; /* літера по центру по вертикалі */
+  justify-content: center; /* літера по центру по горизонталі */
+  flex-shrink: 0;  /* не стискати */
+  width: 40px;
+  height: 24px;
+  border-radius: var(--r-pill); /* повне заокруглення аватара */
+  background-color: var(--sage);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+}
+/*ABOUT «Чому обирають BioLine»*/
+.about {
+  padding: var(--sp-7) 0; /* вертикальні поля секції */
+  background-color: var(--sage);
+  color: var(--cream);
+}
+
+.about__grid { 
+  display: flex;
+  flex-direction: column; /*розташовує елементи вертикально*/
+  align-self: stretch; /*розтягує один конкретний елемент на весь доступний простір*/
+  gap: var(--sp-3); /* проміжок між рядами */
+}
+
+.about__row {
+  display: flex; /* картки в ряд */
+  align-items: stretch;
+  gap: var(--sp-3); /* проміжок між картками ряду */
+}
+
+/* flex-start ставить номер біля назви, а не по центру текстового блоку. */
+.about-card {  
+  display: flex;
+  align-items: flex-start; /* вирівнювання по верху, а не по центру */
+  gap: var(--sp-3); /* проміжок між номером і текстом */
+  flex: 1;
+  padding: var(--sp-4); /* внутрішні поля картки */
+  border: 1px solid var(--line); /* тонка напівпрозора рамка */
+  border-radius: var(--r-md); /* заокруглення картки */
+  background-color: var(--cream);
+  color: var(--bloodstone);
+}
+
+.about-card__text { 
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1); /* проміжок між назвою і описом */
+}
+/*CONTACTS контакти*/
+.contacts {
+  padding: var(--sp-7) 0; /* вертикальні поля секції */
+  background-color: var(--bloodstone);
+  color: var(--cream);
+}
+
+/* flex-start: колонки зверху, фото не розтягується на висоту тексту */
+.contacts__inner { 
+  display: flex;
+  align-items: flex-start; 
+  gap: var(--sp-6); /* проміжок між текстом і фото */
+}
+
+.contacts__info {
+  display: flex;
+  flex-direction: column;  /* вміст стовпчиком */
+  gap: var(--sp-4); /* проміжок у колонці контактів */
+  width: 588px;
+  flex-shrink: 0;  /* не стискати */
+}
+
+.contacts__lead {
+  max-width: 480px; /* обмежує довжину рядка */
+}
+
+.contacts__list { 
+  display: flex;
+  flex-direction: column; /* рядки один під одним */
+  gap: var(--sp-2); /* проміжок між рядками контактів */
+}
+
+.contacts__item { 
+  display: flex;
+  align-items: center; /* по центру по вертикалі */
+  gap: var(--sp-2); /* проміжок між іконкою і текстом */
+}
+
+.contacts__item img { 
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.contacts__btn {
+  align-self: flex-start; /* притиснута ліворуч, не розтягується */
+  width: 232px;
+}
+
+.contacts__photo { 
+  width: 588px;
+  height: 400px;
+  overflow: hidden; /* обрізає все, що виходить за рамку (щоб кути були закруглені) */
+  border-radius: var(--r-md); /* заокруглення фото */
+  flex-shrink: 0;
+}
+
+.contacts__photo img { 
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* cover заповнює блок без розтягування. */
+  transition: transform .3s ease; /* фото збільшується плавно всередині рамки */
+}
+
+.contacts__photo:hover img {
+  transform: scale(1.06); /* фото трохи збільшується, рамка лишається на місці */
+}
+/* FOOTER підвал*/
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* space-between розсуває назву, копірайт і соцмережі. */
+  height: 98px;
+  padding: 0 96px;
+  background-color: var(--cream);
+  color: var(--bloodstone);
+}
+
+.footer__social { /* блок соцмереж */
+  display: flex;
+  gap: var(--sp-3); /* проміжок між соцмережами */
+}
+
+/* Промо: фото ресепшену на весь блок, висота від полів */
+.promo {
+  position: relative; /* оверлей відраховується від секції */
+  background-color: var(--bloodstone); /* текст лишається читабельним, поки фото вантажиться */
+  background-image: url("../img/bioline-reception.jpg"); 
+  background-size: cover; /* фото заповнює блок без порожніх смуг */
+  background-position: center; 
+  background-repeat: no-repeat; /* фото не повторюється */
+  padding: 120px 0; /* висота секції від полів, без фіксованої висоти */
+  color: var(--cream); /* світлий текст на темному фото */
+  text-align: center; /* заголовок і абзац по центру */
+}
+
+.promo::before {
+  content: ""; /* порожній шар затемнення */
+  position: absolute; /* шар лежить поверх фото */
+  inset: 0; /* затемнення на всю секцію */
+  background: rgba(93, 13, 24, 0.6); 
+}
+
+.promo__inner {
+  position: relative; /* текст виходить із потоку оверлея */
+  z-index: 1; /* написи і кнопка над затемненням */
+  display: flex; /* колонка з заголовка, тексту і кнопки */
+  flex-direction: column; /* елементи один під одним */
+  align-items: center; /* усе по центру */
+  gap: var(--sp-3); /* відстань між заголовком, текстом і кнопкою */
+}
+
+.promo__text {
+  max-width: 640px; /* рядок не довший за зручне читання */
+}
+
+/* Запис: форма і таблиця цін */
+.booking {
+  padding: var(--sp-7) 0; /* вертикальні поля як у інших секцій */
+  background-color: var(--cream); /* світле тло секції */
+}
+
+.booking__inner {
+  display: flex; /* заголовок і ряд форми стовпчиком */
+  flex-direction: column; /* блоки один під одним */
+  gap: var(--sp-5); /* відстань між заголовком і рядом */
+}
+
+.booking__intro {
+  display: flex; /* заголовок і підзаголовок стовпчиком */
+  flex-direction: column; /* текст під заголовком */
+  gap: var(--sp-2); /* відстань між заголовком і абзацом */
+  max-width: 640px; /* рядок не довший за зручне читання */
+}
+
+.booking__row {
+  display: flex; /* форма і таблиця в один ряд */
+  align-items: flex-start; /* обидва блоки від верху */
+  gap: var(--sp-6); /* проміжок між формою і таблицею */
+}
+
+.booking__form,
+.booking__table {
+  flex: 1 1 0; /* ділять ряд навпіл і можуть стиснутись */
+  min-width: 0; /* таблиця гортається всередині, а не розсуває сторінку */
+}
+
+.form {
+  max-width: 520px; /* форма не ширша за зручне заповнення */
+  position: relative; /* пастка відраховується від форми */
+}
+
+.form__group {
+  border: 0; /* прибираємо рамку fieldset */
+  padding: 0; /* без внутрішніх полів групи */
+  margin: 0 0 var(--sp-2); /* відстань до наступної групи */
+}
+
+.form__legend {
+  font-size: 16px; /* назва групи компактніша */
+  line-height: 24px; /* міжрядковий інтервал назви групи */
+  font-weight: 700; /* назва групи жирніша за підписи */
+  margin-bottom: var(--sp-1); /* відстань до першого поля, 12 округлено до 8 */
+  padding: 0; /* без зайвого відступу легенди */
+}
+
+.form__row {
+  display: flex; /* два поля в один ряд */
+  gap: var(--sp-2); /* проміжок між полями ряду */
+}
+
+.form__item {
+  flex: 1 1 0; /* обидва поля ряду однакової ширини */
+  min-width: 0; /* довгий текст не розсуває ряд */
+}
+
+.form__label {
+  display: block; /* підпис на весь рядок над полем */
+  margin-bottom: var(--sp-1); /* зазор до поля, 4 округлено до 8 */
+  font-size: 15px; /* підпис трохи менший за основний текст */
+  font-weight: 600; /* підпис помітніший за підказку */
+}
+
+.form__field {
+  display: block; /* поле на весь рядок */
+  width: 100%; /* поле на ширину форми */
+  min-height: 44px; /* після округлення поле не нижче за 44px */
+  padding: var(--sp-1) var(--sp-2); /* поля 8 і 16, висота лишається від 44px */
+  margin-bottom: var(--sp-1); /* відстань до наступного підпису, 12 округлено до 8 */
+  font: inherit; /* шрифт поля як у решти сторінки */
+  color: var(--bloodstone); /* текст поля з палітри */
+  background: var(--cream); /* тло поля як у секції */
+  border: 1px solid var(--line-strong); /* рамка bloodstone, без sage */
+  border-radius: var(--r-sm); /* заокруглення як у кнопок */
+  transition: border-color .2s ease, box-shadow .2s ease; /* рамка змінюється плавно */
+}
+
+.form__field:focus {
+  outline: none; /* стандартну рамку замінює стиль нижче */
+  border-color: var(--bloodstone); /* рамка фокуса темна */
+  box-shadow: 0 0 0 3px rgba(93, 13, 24, .18); /* видиме кільце фокуса */
+}
+
+.form__field:user-invalid {
+  border-color: var(--bloodstone); /* помилка після спроби надіслати */
+  box-shadow: 0 0 0 1px var(--bloodstone); /* тонка обводка помилки */
+}
+
+.form__choices {
+  display: flex; /* варіанти зв'язку в один ряд */
+  flex-wrap: wrap; /* переносяться, якщо не вміщаються */
+  gap: 0 var(--sp-3); /* відстань між сусідніми варіантами */
+}
+
+.form__choice {
+  display: flex; /* радіокнопка і підпис в один ряд */
+  align-items: center; /* підпис по центру кнопки */
+  gap: var(--sp-1); /* зазор між кнопкою і текстом, 12 округлено до 8 */
+  min-height: 44px; /* зручна висота для пальця */
+}
+
+.form__choice .form__label {
+  margin-bottom: 0; /* у рядку вибору нижній відступ не потрібен */
+}
+
+.form__choice input {
+  accent-color: var(--bloodstone); /* колір радіо і прапорця з палітри */
+}
+
+.form__submit {
+  width: 100%; /* кнопка на всю ширину форми */
+  border: 0; /* без рамки кнопки */
+  cursor: pointer; /* видно, що кнопку можна натиснути */
+  font: inherit; /* шрифт кнопки як у сторінки */
+  font-weight: 700; /* напис кнопки жирний */
+}
+
+.form__note {
+  margin-top: var(--sp-1); /* примітка під кнопкою */
+}
+
+.form__trap {
+  position: absolute; /* пастка поза видимим потоком */
+  left: -9999px; /* боти бачать поле, людина ні */
+}
+
+.table-wrap {
+  overflow-x: auto; /* таблиця гортається всередині рамки */
+  -webkit-overflow-scrolling: touch; /* плавне гортання на телефоні */
+  border: 1px solid var(--line); /* тонка рамка навколо таблиці */
+  border-radius: var(--r-md); /* заокруглення як у карток */
+}
+
+.price-table {
+  width: 100%; /* таблиця на ширину обгортки */
+  border-collapse: collapse; /* сусідні рамки не подвоюються */
+  min-width: 520px; /* на вузькому екрані з’являється гортання, а не стиснення */
+}
+
+.visually-hidden {
+  position: absolute; /* підпис поза видимим потоком */
+  width: 1px; /* лишаємо крапку для читачів екрана */
+  height: 1px; /* те саме по висоті */
+  margin: -1px; /* зсуваємо крапку за межі видимого */
+  padding: 0; /* без внутрішнього відступу */
+  overflow: hidden; /* обрізаємо все, що вилізе */
+  clip-path: inset(50%); /* вирізаємо видиму частину до нуля */
+  white-space: nowrap; /* підпис не переноситься і не роздуває блок */
+}
+
+.price-table th,
+.price-table td {
+  padding: var(--sp-2); /* поля комірок, 14 і 20 округлено до 16 */
+  text-align: left; /* текст зліва */
+}
+
+.price-table thead th {
+  background: var(--bloodstone); /* шапка таблиці темна */
+  color: var(--cream); /* світлий текст шапки */
+  font-size: 14px; /* підписи колонок дрібніші */
+  white-space: nowrap; /* назви колонок не переносяться */
+}
+
+.price-table tbody tr:nth-child(even) {
+  background: rgba(93, 13, 24, 0.06); /* зебра відтінком bloodstone */
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0; /* старт невидимий */
+    transform: translateY(var(--sp-3)); /* старт на 24px нижче */
+  }
+
+  to {
+    opacity: 1; /* кінець повністю видимий */
+    transform: translateY(0); /* кінець на своєму місці */
+  }
+}
+
+/* МЕДІА ЗАПИТИ */
+@media (max-width: 1240px) {
+  .container {
+    padding: 0 var(--sp-4); /* бічні поля 32 */
+  }
+
+  .header,
+  .footer {
+    padding: 0 var(--sp-4); /* бічні поля 32 */
+  }
+
+  .header__menu {
+    gap: var(--sp-3); /* пункти меню ближче */
+  }
+
+  h1 {
+    font-size: 44px; 
+    line-height: 52px; /
+  }
+
+  h2 {
+    font-size: 32px; 
+    line-height: 40px; 
+  }
+
+  .hero__content {
+    width: auto; 
+    flex: 1 1 0; 
+    min-width: 0; 
+  }
+
+  .hero__photo {
+    width: auto; 
+    flex: 0 1 440px; /* фото до 440px і може стиснутись */
+    min-width: 0; /* не розпирає ряд, коли місця мало */
+    height: 440px; 
+    object-fit: cover; /* кадр заповнює прямокутник без розтягування */
+  }
+
+  .contacts__info {
+    width: auto; 
+    flex: 1 1 0; /* текст контактів ділить ряд навпіл і може стиснутись */
+    min-width: 0; /* довгий рядок не розсуває сторінку */
+  }
+
+  .contacts__photo {
+    width: auto; 
+    flex: 1 1 0; /* фото ділить ряд навпіл і може стиснутись */
+    min-width: 0; /* фото не розпирає ряд */
+  }
+}
+
+/* МЕДІА ЗАПИТИ */
+@media (max-width: 900px) {
+  .header {
+    height: 80px; 
+    gap: var(--sp-2); /* проміжок 16 */
+  }
+
+  .header__logo {
+    width: 31px; 
+    height: 48px; 
+  }
+
+  .header__name {
+    margin-right: auto; /* назва лишається біля логотипа, бургер їде вправо */
+  }
+
+  .header__btn {
+    display: none; 
+  }
+
+  .burger {
+    display: block; /* показуємо іконку меню */
+    position: relative; /* смужки позиціонуються від цього квадрата */
+    width: 44px; 
+    height: 44px; 
+    flex-shrink: 0; /* бургер не сплющується */
+    cursor: pointer; /* видно, що по іконці можна натиснути */
+  }
+
+  .nav-toggle:focus-visible + .burger {
+    outline: 3px solid var(--bloodstone); /* рамка фокуса на іконці, коли чекбокс у фокусі */
+    outline-offset: 2px; /* рамка щільно навколо квадрата 44px */
+    border-radius: 3px; /* м’які кути рамки фокуса */
+  }
+
+  .burger span,
+  .burger span::before,
+  .burger span::after {
+    content: ""; /* псевдоелементи стають видимими смужками */
+    position: absolute; /* три лінії накладаються в одній іконці */
+    left: 0; /* псевдоелементи рахують зсув від середньої лінії, а не від бургера */
+    width: 28px; 
+    height: 3px; 
+    background: var(--bloodstone); 
+    border-radius: 2px; 
+    transition: transform .25s ease, background .25s ease; /* лінії плавно стають хрестом, без зсуву top */
+  }
+
+  .burger span {
+    top: 21px; 
+    left: 8px; 
+  }
+
+  .burger span::before {
+    top: 0; /* верхня лінія в центрі середньої */
+    transform: translateY(-9px); /* зсув угору на 9px */
+  }
+
+  .burger span::after {
+    top: 0; /* нижня лінія в центрі середньої */
+    transform: translateY(9px); /* зсув униз на 9px */
+  }
+
+  .header__nav {
+    position: absolute; /* панель випадає з потоку і накриває сторінку */
+    top: 100%; /* одразу під шапкою */
+    left: 0; /* від лівого краю шапки */
+    right: 0; /* до правого краю шапки */
+    background: var(--cream); 
+    box-shadow: var(--shadow); /* тінь панелі меню з токена */
+    visibility: hidden; /* закриті посилання */
+    opacity: 0; /* панель прозора, поки меню закрите */
+    transform: translateY(-16px); /* панель трохи зсунута вгору */
+    transition: transform .25s ease, opacity .25s ease, visibility .25s ease; /* плавне відкриття */
+  }
+
+  .header__menu {
+    flex-direction: column; /* пункти один під одним */
+    gap: 0; 
+    padding: var(--sp-1) var(--sp-4) var(--sp-3); /* поля панелі меню */
+  }
+
+  .header__menu a {
+    display: block; /* уся смуга рядка клікабельна */
+    padding: var(--sp-2) 0; /* висота пункту, 14 округлено до 16 */
+    color: var(--bloodstone); 
+    border-bottom: 1px solid var(--line); /* роздільник між пунктами */
+  }
+
+  .header__menu li:last-child a {
+    border-bottom: none; /* у останнього пункту лінію прибираємо */
+  }
+
+  .nav-toggle:checked ~ .header__nav {
+    visibility: visible; /* відкриті посилання */
+    opacity: 1; /* панель повністю видима */
+    transform: translateY(0); /* панель стає на своє місце */
+  }
+
+  .nav-toggle:checked ~ .burger span {
+    background: transparent; /* середня лінія зникає, лишається хрест */
+  }
+
+  .nav-toggle:checked ~ .burger span::before {
+    transform: rotate(45deg); /* верхня лінія стає діагоналлю хреста в центрі */
+  }
+
+  .nav-toggle:checked ~ .burger span::after {
+    transform: rotate(-45deg); /* нижня лінія стає зворотною діагоналлю хреста */
+  }
+
+  .analyses,
+  .pricing,
+  .how,
+  .reviews,
+  .about,
+  .contacts,
+  .booking {
+    padding: var(--sp-6) 0; /* вертикальні поля секцій */
+  }
+
+  .hero {
+    padding: var(--sp-5) 0; /* вертикальні поля героя */
+  }
+
+  .hero__inner {
+    flex-direction: column; /* текст і фото одне під одним */
+    align-items: stretch; /* обидва блоки на всю ширину */
+    gap: var(--sp-4); /* проміжок 32 */
+  }
+
+  .hero__content {
+    width: 100%; /* текст на всю ширину колонки */
+  }
+
+  .hero__photo {
+    width: 100%; /* фото на всю ширину */
+    height: 320px; /* фіксована висота кадру */
+    flex: none; /* висота від вмісту, а не від flex-basis */
+  }
+
+  .analyses__row,
+  .pricing__row,
+  .reviews__row {
+    flex-direction: column; /* три картки стають одним стовпчиком */
+    gap: var(--sp-2); /* проміжок 16 */
+  }
+
+  .analyses-card,
+  .pricing-card,
+  .reviews-card {
+    flex: none; /* висота картки від вмісту, інакше flex: 1 її сплющить */
+  }
+
+  .analyses__grid {
+    gap: var(--sp-2); /* проміжок 16 */
+  }
+
+  .pricing-card--featured {
+    order: -1; /* перший у стовпчику */
+  }
+
+  .how__row {
+    flex-wrap: wrap; /* чотири кроки переносяться на другий ряд */
+  }
+
+  .how-card {
+    flex: 1 1 calc(50% - 12px); /* два в ряд: половина мінус пів проміжку */
+  }
+
+  .contacts__inner {
+    flex-direction: column; /* текст і фото одне під одним */
+    gap: var(--sp-4); /* проміжок 32 */
+  }
+
+  .contacts__info {
+    width: 100%; /* текст контактів на всю ширину */
+    flex: none; /* блок не ділить висоту з фото */
+  }
+
+  .contacts__photo {
+    width: 100%; /* фото на всю ширину */
+    height: 320px; /* нижчий кадр, ніж на десктопі */
+    flex: none; /* висота задана явно, flex її не змінює */
+  }
+
+  .promo {
+    padding: var(--sp-7) 0; /* промо нижче, ніж на десктопі */
+  }
+
+  .booking__row {
+    flex-direction: column; /* форма над таблицею */
+    align-items: stretch; /* обидва блоки на ширину екрана, таблиця гортається всередині */
+    gap: var(--sp-5); /* відстань між формою і таблицею */
+  }
+
+  .booking__form,
+  .booking__table {
+    flex: none; /* у стовпчику висота від вмісту, таблиця не зникає */
+  }
+}
+
+/* МЕДІА ЗАПИТИ */
+@media (max-width: 600px) {
+  body {
+    font-size: 16px; 
+    line-height: 26px; 
+  }
+
+  h1 {
+    font-size: 30px; 
+    line-height: 38px; /* міжрядковий інтервал заголовка */
+  }
+
+  h2 {
+    font-size: 26px; 
+    line-height: 34px; 
+  }
+
+  h3 {
+    font-size: 18px; 
+    line-height: 26px;
+  }
+
+  .pricing-card__price {
+    font-size: 32px; 
+    line-height: 40px; 
+  }
+
+  .header__name,
+  .footer__logo {
+    font-size: 24px; 
+    line-height: 32px; 
+  }
+
+  .text-small {
+    font-size: 16px; 
+    line-height: 24px; 
+  }
+
+  .hero__benefit {
+    font-size: 16px; 
+    line-height: 24px;
+  }
+
+  .reviews-card__author .text-small {
+    font-size: 14px; 
+    line-height: 20px; 
+  }
+
+  .container {
+    padding: 0 var(--sp-2); /* бічні поля контенту 16px */
+  }
+
+  .header {
+    padding-left: var(--sp-2); /* шапка на одній лінії з контентом */
+    padding-right: var(--sp-2); /* шапка на одній лінії з контентом */
+  }
+
+  .header__menu {
+    padding-left: var(--sp-2); /* пункти меню на одній лінії з логотипом */
+    padding-right: var(--sp-2); /* пункти меню на одній лінії з логотипом */
+  }
+
+  .analyses,
+  .pricing,
+  .how,
+  .reviews,
+  .about,
+  .contacts,
+  .booking {
+    padding: var(--sp-5) 0; /* вертикальні поля секцій ще менші */
+  }
+
+  .hero {
+    padding: var(--sp-4) 0 var(--sp-5); /* зверху менше, знизу як у секцій */
+  }
+
+  .analyses-card,
+  .pricing-card,
+  .how-card,
+  .reviews-card,
+  .about-card {
+    padding: var(--sp-3); /* внутрішні поля кожної картки */
+  }
+
+  .analyses__row,
+  .pricing__row,
+  .reviews__row,
+  .how__row,
+  .about__row {
+    gap: var(--sp-2); /* проміжок 16 */
+  }
+
+  .analyses__grid,
+  .about__grid {
+    gap: var(--sp-2); /* проміжок між рядами карток */
+  }
+
+  .how__row,
+  .about__row {
+    flex-direction: column; /*  одним стовпчиком */
+  }
+
+  .how-card,
+  .about-card {
+    flex: none; /* картка на всю ширину, висота від вмісту */
+  }
+
+  .hero__photo {
+    height: 240px; /* фото героя нижче */
+  }
+
+  .contacts__photo {
+    height: 240px; /* фото контактів нижче */
+  }
+
+  .analyses-card__icon {
+    width: 40px; 
+    height: 40px; 
+    padding: var(--sp-1); /* поле іконки в колі 40px */
+    border-radius: 20px; /* повне коло */
+  }
+
+  .how-card__step,
+  .about-card__step,
+  .reviews-card__avatar {
+    width: 40px; 
+    height: 40px; /* висота дорівнює ширині, щоб вийшло коло */
+    border-radius: 20px; /* радіус у половину сторони */
+  }
+
+  .promo {
+    padding: var(--sp-6) 0; /* вертикальні поля промо на телефоні */
+  }
+
+  .hero__btn,
+  .how__btn,
+  .contacts__btn,
+  .promo__btn {
+    width: 100%; 
+    align-self: stretch; /* не стискається до ширини напису */
+  }
+
+  .hero__benefits {
+    flex-direction: column; 
+    gap: var(--sp-1); /* щільний список */
+    align-items: flex-start; /* іконка і текст зліва */
+  }
+
+  .footer {
+    flex-direction: column; /* стовпчиком */
+    height: auto; /* висота від вмісту */
+    padding: var(--sp-4) var(--sp-2); /* поля підвалу на телефоні */
+    gap: var(--sp-2); /* проміжок у підвалі */
+    text-align: center; /* написи по центру */
+  }
+
+  .footer__logo {
+    order: 1; /* логотип перший */
+  }
+
+  .footer__social {
+    order: 2; /* соцмережі під логотипом */
+    justify-content: center; /* посилання по центру рядка */
+  }
+
+  .footer > p.text-small {
+    order: 3; /* копірайт останній */
+  }
+
+  .footer__social a {
+    display: flex; /* можна вирівняти напис у висоті посилання */
+    align-items: center; /* напис по вертикалі */
+    justify-content: center; /* напис по горизонталі */
+    min-height: 44px; /* зона натискання не менша за 44px */
+  }
+
+  .form__row {
+    flex-direction: column; /* поля імені і дати одне під одним */
+    gap: 0; /* відстань дає нижнє поле самого інпута */
+  }
+
+  .form__choices {
+    flex-direction: column; /* варіанти зв'язку один під одним */
+  }
+}
+
+/* Якщо рух вимкнено, у блоці «Як це працює» лишається нерухомий кадр */
+@media (prefers-reduced-motion: reduce) {
+  .how__media {
+    display: none; /* відео не показуємо і не програємо */
+  }
+
+  .how {
+    background: var(--bloodstone) url("../img/bioline-video-poster.jpg") center / cover no-repeat; /* якщо файл ще вантажиться */
+  }
+
+  .analyses-card,
+  .pricing-card,
+  .btn {
+    transition: none; /* без анімації, коли рух вимкнено */
+  }
+
+  .analyses-card:hover,
+  .pricing-card:hover,
+  .btn:hover {
+    transform: none; /* картки і кнопки не зсуваються */
+  }
+
+  *, *::before, *::after {
+    animation-duration: .01ms !important; /* анімація майже миттєва */
+    animation-iteration-count: 1 !important; /* анімація без повтору */
+    transition-duration: .01ms !important; /* перехід майже миттєвий */
+    scroll-behavior: auto !important; /* прокрутка без плавності */
+  }
+}
